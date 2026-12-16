@@ -192,3 +192,37 @@ body {
     opacity: 1;
   }
 }
+
+/* The crab on the member card waves and sways a little. */
+.crab-wave {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: crab-wave 1.6s ease-in-out infinite;
+}
+@keyframes crab-wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  70%,
+  90% {
+    transform: rotate(-18deg);
+  }
+  80% {
+    transform: rotate(8deg);
+  }
+}
+.crab-sway {
+  transform-origin: 50% 100%;
+  animation: crab-sway 3.2s ease-in-out infinite;
+}
+@keyframes crab-sway {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  50% {
+    transform: translateX(-4px) rotate(-3deg);
+  }
+}

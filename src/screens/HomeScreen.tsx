@@ -16,6 +16,8 @@ import {
 
 import { useState } from 'react';
 
+import { Crab } from '../components/Crab';
+
 import {
   communityPrompt,
   member,
@@ -102,7 +104,8 @@ function MemberCard() {
           </span>
         </div>
       </div>
-      <p className="relative mt-3 flex gap-2 text-xs text-white/90">
+      <Crab className="crab-sway absolute right-3 bottom-1 h-[68px] w-[90px]" />
+      <p className="relative mt-3 flex gap-2 pr-6 text-xs text-white/90">
         <UsersRound size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
         {member.batch}
       </p>
