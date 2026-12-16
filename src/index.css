@@ -102,3 +102,54 @@ body {
 .pop {
   animation: pop 0.45s ease-out both;
 }
+
+/* The Tickle Right brain strolling along the top of the tab bar. */
+.mascot-walker {
+  position: absolute;
+  bottom: 100%;
+  left: 8px;
+  width: 40px;
+  height: 40px;
+  margin-bottom: -3px;
+  pointer-events: none;
+  animation: mascot-walk 18s ease-in-out infinite;
+}
+.mascot-walker img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  animation: mascot-bob 0.32s ease-in-out infinite alternate;
+}
+@keyframes mascot-walk {
+  0%,
+  4% {
+    left: 8px;
+    transform: scaleX(1);
+  }
+  46% {
+    left: calc(100% - 48px);
+    transform: scaleX(1);
+  }
+  50%,
+  54% {
+    left: calc(100% - 48px);
+    transform: scaleX(-1);
+  }
+  96% {
+    left: 8px;
+    transform: scaleX(-1);
+  }
+  100% {
+    left: 8px;
+    transform: scaleX(1);
+  }
+}
+@keyframes mascot-bob {
+  from {
+    transform: translateY(0) rotate(-5deg);
+  }
+  to {
+    transform: translateY(-3px) rotate(5deg);
+  }
+}

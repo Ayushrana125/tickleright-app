@@ -1,5 +1,7 @@
 import { Bell, House, UserRound, UsersRound, type LucideIcon } from 'lucide-react';
 
+import mascot from '../assets/mascot.png';
+
 export type TabId = 'home' | 'community' | 'notifications' | 'account';
 
 const TABS: { id: TabId; label: string; icon: LucideIcon }[] = [
@@ -15,6 +17,9 @@ export function TabBar({ active, onChange }: { active: TabId; onChange: (id: Tab
       aria-label="Main"
       className="relative z-10 grid grid-cols-4 border-t border-line bg-white/95 px-2 pt-2 pb-5 backdrop-blur"
     >
+      <span className="mascot-walker" aria-hidden="true">
+        <img src={mascot} alt="" />
+      </span>
       {TABS.map(({ id, label, icon: Icon }) => {
         const selected = id === active;
         return (
