@@ -20,6 +20,22 @@ export const todayActivity = {
   /** Monday to Sunday of this week. */
   week: ['done', 'done', 'done', 'today', 'todo', 'todo', 'todo'] as DayState[],
   streak: 3,
+  ages: '3–7 years',
+  /** Pictures on the cards; each appears twice. */
+  pictures: [
+    { emoji: '🍎', name: 'apple' },
+    { emoji: '🐘', name: 'elephant' },
+    { emoji: '⭐', name: 'star' },
+    { emoji: '🚗', name: 'car' },
+    { emoji: '🌈', name: 'rainbow' },
+    { emoji: '🐟', name: 'fish' },
+  ],
+  steps: [
+    'Sit together and look at the cards for a moment.',
+    'Let your child pick two cards. Say the pictures out loud together.',
+    'If they match, cheer! If not, help them remember where each one was.',
+  ],
+  why: 'Finding where each picture hides builds visual memory and focus, the same skill your child practises with flashcards in class.',
 };
 
 export const milestone = {
