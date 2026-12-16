@@ -217,3 +217,44 @@ body {
 .pop-late {
   animation-delay: 0.9s;
 }
+
+/* A wrong answer gives a little shake, never a red cross. */
+.wobble {
+  animation: wobble 0.4s ease-in-out;
+}
+@keyframes wobble {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px) rotate(-3deg);
+  }
+  75% {
+    transform: translateX(6px) rotate(3deg);
+  }
+}
+
+/* After a bedtime story the mascot rocks slowly, as if falling asleep. */
+.mascot-sleepy {
+  transform-origin: 50% 100%;
+  animation:
+    pop 0.45s ease-out both,
+    sleepy-rock 3s ease-in-out 0.45s infinite;
+}
+@keyframes sleepy-rock {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg) translateY(2px);
+  }
+}
+
+/* The sentence being read aloud. */
+.reading {
+  background: rgb(255 204 92 / 0.35);
+  border-radius: 6px;
+  box-shadow: 0 0 0 3px rgb(255 204 92 / 0.35);
+}

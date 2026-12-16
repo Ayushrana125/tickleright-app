@@ -10,7 +10,6 @@ import {
   useEffect,
   useMemo,
   useState,
-  type ReactNode,
 } from 'react';
 
 import {
@@ -118,8 +117,10 @@ function load(): AppState {
 let nextId = Date.now();
 const newId = (prefix: string) => `${prefix}-${(nextId += 1).toString(36)}`;
 
-function useAppStore() {
+export function useAppStore() {
   const [state, setState] = useState<AppState>(load);
+  // The real date, read once when the app opens.
+  const [realToday] = useState(() => dayKey(new Date()));
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
@@ -136,7 +137,7 @@ function useAppStore() {
     return () => window.clearTimeout(t);
   }, [toast]);
 
-  const today = addDays(dayKey(new Date()), state.dayOffset);
+  const today = addDays(realToday, state.dayOffset);
 
   const update = useCallback((fn: (s: AppState) => AppState) => setState(fn), []);
 
@@ -248,13 +249,8 @@ function useAppStore() {
   return { state, today, actions, track, toast, notify: setToast };
 }
 
-type Store = ReturnType<typeof useAppStore>;
-const StoreContext = createContext<Store | null>(null);
-
-export function StoreProvider({ children }: { children: ReactNode }) {
-  const store = useAppStore();
-  return <StoreContext.Provider value={store}>{children}</StoreContext.Provider>;
-}
+export type Store = ReturnType<typeof useAppStore>;
+export const StoreContext = createContext<Store | null>(null);
 
 export function useStore(): Store {
   const store = useContext(StoreContext);

@@ -1,17 +1,20 @@
 import { Bell, House, UserRound, UsersRound, type LucideIcon } from 'lucide-react';
+import { NavLink } from 'react-router';
 
 import mascot from '../assets/mascot.png';
+import { useToday } from '../lib/today';
 
-export type TabId = 'home' | 'community' | 'notifications' | 'account';
+import { TAB_PATHS } from './tabs';
 
-const TABS: { id: TabId; label: string; icon: LucideIcon }[] = [
-  { id: 'home', label: 'Home', icon: House },
-  { id: 'community', label: 'Community', icon: UsersRound },
-  { id: 'notifications', label: 'Notifications', icon: Bell },
-  { id: 'account', label: 'Account', icon: UserRound },
+const TABS: { to: (typeof TAB_PATHS)[number]; label: string; icon: LucideIcon }[] = [
+  { to: '/', label: 'Home', icon: House },
+  { to: '/community', label: 'Community', icon: UsersRound },
+  { to: '/notifications', label: 'Notifications', icon: Bell },
+  { to: '/account', label: 'Account', icon: UserRound },
 ];
 
-export function TabBar({ active, onChange }: { active: TabId; onChange: (id: TabId) => void }) {
+export function TabBar() {
+  const { unread } = useToday();
   return (
     <nav
       aria-label="Main"
@@ -20,27 +23,35 @@ export function TabBar({ active, onChange }: { active: TabId; onChange: (id: Tab
       <span className="mascot-walker" aria-hidden="true">
         <img src={mascot} alt="" />
       </span>
-      {TABS.map(({ id, label, icon: Icon }) => {
-        const selected = id === active;
-        return (
-          <button
-            key={id}
-            type="button"
-            aria-current={selected ? 'page' : undefined}
-            onClick={() => onChange(id)}
-            className="flex flex-col items-center gap-1 rounded-xl py-1 text-[11px] font-medium"
-          >
-            <span
-              className={`flex h-8 w-14 items-center justify-center rounded-full ${
-                selected ? 'bg-brand-soft text-brand-ink' : 'text-muted'
-              }`}
-            >
-              <Icon size={19} strokeWidth={selected ? 2.4 : 1.9} />
-            </span>
-            <span className={selected ? 'font-semibold text-brand-ink' : 'text-muted'}>{label}</span>
-          </button>
-        );
-      })}
+      {TABS.map(({ to, label, icon: Icon }) => (
+        <NavLink
+          key={to}
+          to={to}
+          end
+          className="flex flex-col items-center gap-1 rounded-xl py-1 text-[11px] font-medium"
+        >
+          {({ isActive }) => (
+            <>
+              <span
+                className={`relative flex h-8 w-14 items-center justify-center rounded-full ${
+                  isActive ? 'bg-brand-soft text-brand-ink' : 'text-muted'
+                }`}
+              >
+                <Icon size={19} strokeWidth={isActive ? 2.4 : 1.9} aria-hidden="true" />
+                {to === '/notifications' && unread > 0 ? (
+                  <span className="absolute -top-0.5 right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[9px] font-bold text-white">
+                    {unread}
+                  </span>
+                ) : null}
+              </span>
+              <span className={isActive ? 'font-semibold text-brand-ink' : 'text-muted'}>
+                {label}
+                {to === '/notifications' && unread > 0 ? <span className="sr-only">, {unread} unread</span> : null}
+              </span>
+            </>
+          )}
+        </NavLink>
+      ))}
     </nav>
   );
 }
