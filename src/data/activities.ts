@@ -1363,12 +1363,15 @@ const THIRD: Activity[] = [
 function interleave(list: Activity[]): Activity[] {
   const phone = list.filter((a) => a.where === 'phone');
   const away = list.filter((a) => a.where !== 'phone');
+  // Spread both kinds evenly over the whole cycle, so the larger group never
+  // bunches up at the end once the smaller one runs out.
   const out: Activity[] = [];
-  while (phone.length || away.length) {
-    const p = phone.shift();
-    if (p) out.push(p);
-    const a = away.shift();
-    if (a) out.push(a);
+  let p = 0;
+  let a = 0;
+  while (p < phone.length || a < away.length) {
+    const phoneDue = (p + 0.5) / phone.length <= (a + 0.5) / away.length;
+    if (p < phone.length && (phoneDue || a >= away.length)) out.push(phone[p++]);
+    else out.push(away[a++]);
   }
   return out;
 }

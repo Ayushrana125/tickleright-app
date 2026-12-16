@@ -252,6 +252,8 @@ export function CounterTask({ activity, onDone }: { activity: CounterActivity; o
               cx="50"
               cy="50"
               r="44"
+              // A round cap draws a dot even at zero length, so hide the arc until the first find.
+              opacity={count > 0 ? 1 : 0}
               stroke={colour}
               strokeWidth="10"
               fill="none"
