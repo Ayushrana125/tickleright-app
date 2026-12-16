@@ -1,19 +1,30 @@
 @import 'tailwindcss';
 
-/* Colours and type taken from the current Tickle Right app screens. */
+/* Brand colours and type from tickleright.com (Elementor site kit). */
 @theme {
   --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  /* The site's headings use Warung (paid); Bubblegum Sans is the free font it also loads. */
+  --font-display: 'Bubblegum Sans', 'Poppins', ui-sans-serif, system-ui, sans-serif;
 
-  --color-cream: #f7ebd4;
-  --color-doodle: #ecd2bb;
-  --color-brand: #3f62d6;
-  --color-brand-dark: #3352bf;
-  --color-brand-soft: #e4eafb;
-  --color-title: #3a57c4;
-  --color-ink: #26283a;
-  --color-muted: #8e8fa0;
-  --color-faint: #b4b4c0;
-  --color-line: #efe6d6;
+  --color-coral: #ef4865; /* brand primary: fills and accents */
+  --color-brand: #d93556; /* coral deep enough for white text (4.6:1) */
+  --color-brand-dark: #c2294b;
+  --color-brand-ink: #b8264a; /* coral text on light backgrounds */
+  --color-brand-soft: #fde3e7;
+  --color-slate: #416899; /* brand secondary blue */
+  --color-slate-soft: #e3ebf5;
+  --color-sky: #97c0dc;
+  --color-teal: #1cbbb4;
+  --color-sun: #ffcc5c;
+  --color-tangerine: #ffb45e;
+  --color-salmon: #f29185;
+  --color-cream: #ffefe4; /* brand peach */
+  --color-doodle: #f8d3c6;
+  --color-title: #416899;
+  --color-ink: #2e3350;
+  --color-muted: #6b6b84; /* brand body text */
+  --color-faint: #b5b5b5;
+  --color-line: #f6e2d8;
 }
 
 html,
@@ -34,7 +45,7 @@ body {
 .card {
   background: #fff;
   border-radius: 20px;
-  box-shadow: 0 4px 14px rgb(122 90 46 / 0.08);
+  box-shadow: 0 4px 14px rgb(194 41 75 / 0.07);
 }
 
 :focus-visible {

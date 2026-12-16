@@ -27,12 +27,12 @@ export function TabBar({ active, onChange }: { active: TabId; onChange: (id: Tab
           >
             <span
               className={`flex h-8 w-14 items-center justify-center rounded-full ${
-                selected ? 'bg-brand-soft text-brand' : 'text-muted'
+                selected ? 'bg-brand-soft text-brand-ink' : 'text-muted'
               }`}
             >
               <Icon size={19} strokeWidth={selected ? 2.4 : 1.9} />
             </span>
-            <span className={selected ? 'text-brand' : 'text-muted'}>{label}</span>
+            <span className={selected ? 'font-semibold text-brand-ink' : 'text-muted'}>{label}</span>
           </button>
         );
       })}
