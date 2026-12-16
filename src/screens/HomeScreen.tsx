@@ -49,7 +49,7 @@ export function HomeScreen({ onOpen }: { onOpen: Open }) {
       <header className="flex items-center justify-between px-1">
         <div>
           <p className="text-xs text-muted">{hello}</p>
-          <h1 className="font-display text-[32px] leading-none text-title">
+          <h1 className="font-display text-[28px] leading-tight font-black text-title">
             Hi, {member.firstName}
           </h1>
         </div>
@@ -90,7 +90,7 @@ function MemberCard() {
       <div aria-hidden="true" className="absolute -top-10 -right-8 h-32 w-32 rounded-full bg-white/10" />
       <div className="relative flex items-start justify-between gap-3">
         <div>
-          <h2 className="font-display text-2xl leading-tight">{member.fullName}</h2>
+          <h2 className="font-display text-xl leading-tight font-extrabold">{member.fullName}</h2>
           <p className="text-[11px] text-white/70">Member code {member.memberCode}</p>
         </div>
         <div className="flex items-center gap-2">
@@ -145,7 +145,7 @@ function TodayCard({ onOpen }: { onOpen: Open }) {
           🧩
         </div>
         <div className="min-w-0 flex-1">
-          <h2 id="today-title" className="font-display text-xl leading-tight text-ink">
+          <h2 id="today-title" className="font-display text-lg leading-tight font-extrabold text-ink">
             {a.title}
           </h2>
           <p className="text-xs text-muted">
@@ -219,7 +219,7 @@ function JourneyCard({ onOpen }: { onOpen: Open }) {
   return (
     <section aria-labelledby="journey-title" className="card p-4">
       <div className="flex items-center justify-between">
-        <h2 id="journey-title" className="font-display text-xl leading-tight text-title">
+        <h2 id="journey-title" className="font-display text-lg leading-tight font-extrabold text-title">
           {member.firstName}’s journey
         </h2>
         <button

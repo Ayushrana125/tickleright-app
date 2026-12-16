@@ -3,8 +3,8 @@
 /* Brand colours and type from tickleright.com (Elementor site kit). */
 @theme {
   --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
-  /* The site's headings use Warung (paid); Bubblegum Sans is the free font it also loads. */
-  --font-display: 'Bubblegum Sans', 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  /* Headings: heavy Nunito, as in TickleTrail (JMS) and loaded by tickleright.com. */
+  --font-display: 'Nunito', 'Poppins', ui-sans-serif, system-ui, sans-serif;
 
   --color-coral: #ef4865; /* brand primary: fills and accents */
   --color-brand: #d93556; /* coral deep enough for white text (4.6:1) */
