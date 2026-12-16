@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, Clock, Flame, Lightbulb, Play, RotateCcw, Sparkles } from 'lucide-react';
+import { ChevronLeft, Clock, Flame, Heart, Lightbulb, Play, RotateCcw, Sparkles } from 'lucide-react';
 
 import mascot from '../assets/mascot.png';
-import { member, todayActivity, type DayState } from '../data/mock';
+import { member, parentPlay, todayActivity, type DayState } from '../data/mock';
 
 type Phase = 'intro' | 'play' | 'done';
 type Card = { id: number; emoji: string; name: string };
@@ -275,6 +275,77 @@ function MascotCheer({ moves }: { moves: number }) {
   );
 }
 
+/** The parent gets their own moment: thanks, time together, and a badge to work towards. */
+function ParentCheer({ daysPlayed }: { daysPlayed: number }) {
+  const [cheer] = useState(
+    () => parentPlay.cheers[Math.floor(Math.random() * parentPlay.cheers.length)],
+  );
+  const minutes = parentPlay.minutesThisWeekBeforeToday + todayActivity.minutes;
+  const target = parentPlay.badgeDays;
+  const earned = daysPlayed >= target;
+  const left = target - daysPlayed;
+  return (
+    <section
+      aria-labelledby="parent-cheer-title"
+      className="pop pop-late card overflow-hidden"
+    >
+      <div className="flex items-center gap-2 bg-gradient-to-r from-[#fff1e0] to-[#fde3e7] px-4 py-2.5">
+        <Heart size={15} className="text-coral" fill="currentColor" aria-hidden="true" />
+        <h2 id="parent-cheer-title" className="font-display text-base font-extrabold text-ink">
+          And a big cheer for you!
+        </h2>
+      </div>
+      <div className="p-4">
+        <p className="text-[13px] leading-snug text-ink">
+          {cheer.replaceAll('{child}', member.firstName)}
+        </p>
+        <dl className="mt-4 grid grid-cols-2 gap-2">
+          <div className="rounded-2xl bg-cream px-3 py-2.5">
+            <dt className="text-[11px] text-muted">Played together this week</dt>
+            <dd className="font-display text-xl font-black text-ink">{minutes} min</dd>
+          </div>
+          <div className="rounded-2xl bg-cream px-3 py-2.5">
+            <dt className="text-[11px] text-muted">Days you showed up</dt>
+            <dd className="font-display text-xl font-black text-ink">
+              {daysPlayed} <span className="text-sm font-extrabold text-muted">of 7</span>
+            </dd>
+          </div>
+        </dl>
+        <div className="mt-4 flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg ${
+              earned ? 'bg-sun' : 'bg-cream grayscale'
+            }`}
+          >
+            ⭐
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-semibold text-ink">
+              {earned
+                ? `You earned ${parentPlay.badgeName} this week!`
+                : `${left} more ${left === 1 ? 'day' : 'days'} to earn ${parentPlay.badgeName}`}
+            </p>
+            <div
+              role="progressbar"
+              aria-label={`${parentPlay.badgeName} badge`}
+              aria-valuemin={0}
+              aria-valuemax={target}
+              aria-valuenow={Math.min(daysPlayed, target)}
+              className="mt-1.5 h-2 overflow-hidden rounded-full bg-cream"
+            >
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-coral to-brand-dark"
+                style={{ width: `${Math.min(daysPlayed / target, 1) * 100}%` }}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Done({
   moves,
   seconds,
@@ -314,6 +385,8 @@ function Done({
           ))}
         </ol>
       </section>
+
+      <ParentCheer daysPlayed={week.filter((d) => d === 'done').length} />
 
       <section aria-labelledby="feel-title" className="card p-4">
         <h2 id="feel-title" className="font-display text-lg font-extrabold">

@@ -38,6 +38,21 @@ export const todayActivity = {
   why: 'Finding where each picture hides builds visual memory and focus, the same skill your child practises with flashcards in class.',
 };
 
+/** The parent's own progress: time spent playing together this week. */
+export const parentPlay = {
+  minutesThisWeekBeforeToday: 9,
+  /** Days of play together in a week that earn the parent badge. */
+  badgeDays: 5,
+  badgeName: 'Super Parent',
+  /** One is shown at random, so the praise stays fresh. */
+  cheers: [
+    'Kids remember who played with them. Today, that was you.',
+    'Thank you for showing up today. Playing together is the best part of practice.',
+    'Small daily play adds up. You’re building {child}’s memory, one game at a time.',
+    'Your attention is the best reward {child} gets. Lovely work today.',
+  ],
+};
+
 export const milestone = {
   next: '10 classes',
   done: 2,

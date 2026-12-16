@@ -212,3 +212,8 @@ body {
     transform: translateX(-4px) rotate(-3deg);
   }
 }
+
+/* Rewards arrive one after another: the child's cheer first, then the parent's. */
+.pop-late {
+  animation-delay: 0.9s;
+}
