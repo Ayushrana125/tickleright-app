@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, Clock, Flame, Lightbulb, Play, RotateCcw, Sparkles } from 'lucide-react';
 
+import mascot from '../assets/mascot.png';
 import { member, todayActivity, type DayState } from '../data/mock';
 
 type Phase = 'intro' | 'play' | 'done';
@@ -242,6 +243,38 @@ function Board({
 
 const DAY_LETTERS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
+/** What the mascot says: praise the effort, never compare. */
+function cheerFor(moves: number) {
+  const pairs = todayActivity.pictures.length;
+  if (moves <= pairs + 3) return `Super memory! Every pair in just ${moves} tries!`;
+  if (moves <= pairs * 2 + 2) return `Brilliant focus, ${member.firstName}! You remembered so many!`;
+  return 'You kept going and found them all. That’s how brains grow!';
+}
+
+function MascotCheer({ moves }: { moves: number }) {
+  return (
+    <figure className="flex flex-col items-center">
+      <blockquote className="pop relative rounded-2xl bg-slate px-4 py-2.5 text-[13px] leading-snug font-semibold text-white">
+        {cheerFor(moves)}
+        <span
+          aria-hidden="true"
+          className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-slate"
+        />
+      </blockquote>
+      <div className="relative mt-3 h-28 w-28">
+        <span aria-hidden="true" className="sparkle absolute -left-3 top-3 text-xl">
+          ✨
+        </span>
+        <span aria-hidden="true" className="sparkle sparkle-late absolute -right-3 top-0 text-lg">
+          🎉
+        </span>
+        <img src={mascot} alt="" className="mascot-cheer h-full w-full object-contain" />
+      </div>
+      <figcaption className="sr-only">The Tickle Right brain cheers</figcaption>
+    </figure>
+  );
+}
+
 function Done({
   moves,
   seconds,
@@ -259,10 +292,8 @@ function Done({
   return (
     <div className="flex flex-1 flex-col gap-4 px-4 pb-6">
       <section className="card flex flex-col items-center px-5 pt-6 pb-5 text-center" aria-live="polite">
-        <div aria-hidden="true" className="pop text-6xl">
-          🎉
-        </div>
-        <p className="mt-3 font-display text-2xl font-black text-title">Well done, {member.firstName}!</p>
+        <MascotCheer moves={moves} />
+        <p className="mt-2 font-display text-2xl font-black text-title">Well done, {member.firstName}!</p>
         <p className="mt-1 text-xs text-muted">All pairs found in {moves} tries · {seconds} seconds</p>
 
         <div className="mt-5 flex items-center gap-1.5 rounded-full bg-[#fff6e0] px-3 py-1.5 text-xs font-semibold text-ink">

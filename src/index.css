@@ -153,3 +153,42 @@ body {
     transform: translateY(-3px) rotate(5deg);
   }
 }
+
+/* The mascot hops for joy when an activity is finished. */
+.mascot-cheer {
+  transform-origin: 50% 100%;
+  animation:
+    pop 0.45s ease-out both,
+    mascot-hop 0.9s ease-in-out 0.45s 3;
+}
+@keyframes mascot-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  15% {
+    transform: translateY(0) scale(1.08, 0.9);
+  }
+  45% {
+    transform: translateY(-16px) scale(0.96, 1.05) rotate(-6deg);
+  }
+  70% {
+    transform: translateY(0) scale(1.05, 0.94) rotate(4deg);
+  }
+}
+.sparkle {
+  animation: twinkle 1.2s ease-in-out infinite alternate;
+}
+.sparkle-late {
+  animation-delay: 0.6s;
+}
+@keyframes twinkle {
+  from {
+    transform: scale(0.7) rotate(-10deg);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1.15) rotate(10deg);
+    opacity: 1;
+  }
+}
