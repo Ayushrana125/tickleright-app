@@ -193,25 +193,11 @@ body {
   }
 }
 
-/* The crab on the member card waves and sways a little. */
-.crab-wave {
-  transform-box: fill-box;
-  transform-origin: 0% 100%;
-  animation: crab-wave 1.6s ease-in-out infinite;
-}
-@keyframes crab-wave {
-  0%,
-  60%,
-  100% {
-    transform: rotate(0deg);
-  }
-  70%,
-  90% {
-    transform: rotate(-18deg);
-  }
-  80% {
-    transform: rotate(8deg);
-  }
+/* The crab on the member card sways a little; a white sticker edge keeps it
+   visible on the coral card. */
+.crab-sticker {
+  filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff)
+    drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 4px 6px rgb(120 20 40 / 0.35));
 }
 .crab-sway {
   transform-origin: 50% 100%;
