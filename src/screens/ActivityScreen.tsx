@@ -292,7 +292,7 @@ function ParentCheer({ daysPlayed }: { daysPlayed: number }) {
       <div className="flex items-center gap-2 bg-gradient-to-r from-[#fff1e0] to-[#fde3e7] px-4 py-2.5">
         <Heart size={15} className="text-coral" fill="currentColor" aria-hidden="true" />
         <h2 id="parent-cheer-title" className="font-display text-base font-extrabold text-ink">
-          And a big cheer for you!
+          And a big cheer for you as a Parent!
         </h2>
       </div>
       <div className="p-4">
