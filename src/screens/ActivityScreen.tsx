@@ -71,7 +71,8 @@ export function ActivityScreen() {
       <ScreenHeader
         title={activity.title}
         back="/"
-        right={<MascotDock mascot={friend} dockRef={dock} docked={!friendTalking} onOpen={() => setFriendTalking(true)} />}
+        // On the finish screen the friend comes down to cheer, so the corner is empty.
+        right={phase === 'done' ? undefined : <MascotDock mascot={friend} dockRef={dock} docked={!friendTalking} onOpen={() => setFriendTalking(true)} />}
       />
       <div className="flex flex-1 flex-col px-4 pb-6">
         {phase === 'intro' ? <Intro activity={activity} onStart={start} /> : null}
@@ -176,7 +177,7 @@ function Done({ activity, result, onAgain }: { activity: Activity; result: Resul
   return (
     <div className="flex flex-1 flex-col gap-4">
       <section className="card flex flex-col items-center px-5 pt-5 pb-5 text-center" aria-live="polite">
-        <MascotCheer message={cheerFor(activity, result)} />
+        <MascotCheer message={cheerFor(activity, result)} friend={mascotFor(activity)} />
         <p className="mt-2 font-display text-2xl font-black text-title">Well done, {member.firstName}!</p>
         <p className="mt-1 text-xs text-muted">{result.summary}</p>
         {days > 0 ? (

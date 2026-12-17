@@ -2,26 +2,30 @@ import { useState } from 'react';
 import { Heart } from 'lucide-react';
 
 import mascot from '../assets/mascot.png';
+import type { Mascot } from '../data/mascots';
 import { member } from '../data/sample';
 
-/** The Tickle Right brain pops in, hops, and says something kind. */
-export function MascotCheer({ message, sleepy = false }: { message: string; sleepy?: boolean }) {
+/**
+ * A character pops in, hops, and says something kind: the day's friend when
+ * one is given (the activity cheer), otherwise the Tickle Right brain.
+ */
+export function MascotCheer({ message, sleepy = false, friend }: { message: string; sleepy?: boolean; friend?: Mascot }) {
   return (
     <figure className="flex flex-col items-center">
       <blockquote className="pop relative rounded-2xl bg-slate px-4 py-2.5 text-center text-[13px] leading-snug font-semibold text-white">
         {message}
         <span aria-hidden="true" className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-slate" />
       </blockquote>
-      <div className="relative mt-3 h-28 w-28">
+      <div className={`relative mt-3 ${friend ? 'h-36 w-36' : 'h-28 w-28'}`}>
         <span aria-hidden="true" className="sparkle absolute top-3 -left-3 text-xl">
           {sleepy ? '🌙' : '✨'}
         </span>
         <span aria-hidden="true" className="sparkle sparkle-late absolute top-0 -right-3 text-lg">
           {sleepy ? '💤' : '🎉'}
         </span>
-        <img src={mascot} alt="" className={`h-full w-full object-contain ${sleepy ? 'mascot-sleepy' : 'mascot-cheer'}`} />
+        <img src={friend?.image ?? mascot} alt="" className={`h-full w-full object-contain ${sleepy ? 'mascot-sleepy' : 'mascot-cheer'}`} />
       </div>
-      <figcaption className="sr-only">The Tickle Right brain cheers</figcaption>
+      <figcaption className="sr-only">{friend ? `${friend.name} cheers` : 'The Tickle Right brain cheers'}</figcaption>
     </figure>
   );
 }
