@@ -1,7 +1,6 @@
 import { Bell, House, UserRound, UsersRound, type LucideIcon } from 'lucide-react';
 import { NavLink } from 'react-router';
 
-import mascot from '../assets/mascot.png';
 import { useToday } from '../lib/today';
 
 import { TAB_PATHS } from './tabs';
@@ -20,9 +19,6 @@ export function TabBar() {
       aria-label="Main"
       className="relative z-10 grid grid-cols-4 border-t border-line bg-white/95 px-2 pt-2 pb-5 backdrop-blur"
     >
-      <span className="mascot-walker" aria-hidden="true">
-        <img src={mascot} alt="" />
-      </span>
       {TABS.map(({ to, label, icon: Icon }) => (
         <NavLink
           key={to}
