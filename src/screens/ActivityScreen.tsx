@@ -10,7 +10,7 @@ import {
   type Result,
 } from '../activities/engines';
 import { MascotCheer, ParentCheer, SUPER_PARENT_DAYS } from '../components/Cheers';
-import { MascotTip } from '../components/MascotTip';
+import { MascotDock, MascotTip } from '../components/MascotTip';
 import { PrimaryButton, ScreenHeader, SecondaryButton } from '../components/ui';
 import { WeekDots } from '../components/WeekDots';
 import { WHERE_LABEL, isOffScreen, type Activity } from '../data/activities';
@@ -44,6 +44,10 @@ export function ActivityScreen() {
   const [result, setResult] = useState<Result | null>(null);
   const [round, setRound] = useState(0);
   const { state, actions, track, today } = useStore();
+  // The day's friend talks first, then sits small in the header.
+  const [friendTalking, setFriendTalking] = useState(true);
+  const dock = useRef<HTMLButtonElement>(null);
+  const friend = mascotFor(activity);
 
   const start = () => {
     setRound((n) => n + 1);
@@ -64,11 +68,21 @@ export function ActivityScreen() {
 
   return (
     <div className="flex min-h-full flex-col">
-      <ScreenHeader title={activity.title} back="/" />
+      <ScreenHeader
+        title={activity.title}
+        back="/"
+        right={<MascotDock mascot={friend} dockRef={dock} docked={!friendTalking} onOpen={() => setFriendTalking(true)} />}
+      />
       <div className="flex flex-1 flex-col px-4 pb-6">
         {phase === 'intro' ? <Intro activity={activity} onStart={start} /> : null}
-        {/* The day's friend says one line when the activity opens, then goes. */}
-        {phase === 'intro' ? <MascotTip key={activity.id} mascot={mascotFor(activity)} line={introLine(activity, member.firstName)} /> : null}
+        {friendTalking ? (
+          <MascotTip
+            mascot={friend}
+            line={introLine(activity, member.firstName)}
+            dock={dock}
+            onDocked={() => setFriendTalking(false)}
+          />
+        ) : null}
         {phase === 'play' ? <Engine key={round} activity={activity} onDone={finish} /> : null}
         {phase === 'done' && result ? <Done activity={activity} result={result} onAgain={start} /> : null}
       </div>

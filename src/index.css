@@ -259,8 +259,8 @@ body {
   box-shadow: 0 0 0 3px rgb(255 204 92 / 0.35);
 }
 
-/* A friend comes in over a dimmed screen and stays until "Let’s go!!" is tapped (MascotTip).
-   With reduced motion it simply shows, and goes on the button. */
+/* A friend comes in over a dimmed screen and flies to its spot in the header on "Let’s go!!" (MascotTip).
+   With reduced motion it simply shows, and jumps to the header on the button. */
 .mascot-tip-shade {
   animation: tip-fade 0.3s ease-out both;
 }
@@ -276,9 +276,6 @@ body {
 .mascot-tip-leaving .mascot-tip-shade {
   animation: tip-fade 0.3s ease-in reverse both;
 }
-.mascot-tip-leaving .mascot-tip-body {
-  animation: tip-out 0.35s ease-in both;
-}
 .mascot-tip-leaving .mascot-tip-bubble {
   animation: tip-pop 0.25s ease-in reverse both;
 }
@@ -290,8 +287,14 @@ body {
   from { transform: translate(-110%, 20%) rotate(-14deg); }
   to { transform: none; }
 }
-@keyframes tip-out {
-  to { transform: translate(-110%, 20%) rotate(-14deg); }
+/* Small and settled in the header, with a gentle bob. */
+.mascot-docked {
+  filter: drop-shadow(0 2px 0 white) drop-shadow(0 3px 6px rgb(46 51 80 / 0.2));
+  animation: docked-bob 2.4s ease-in-out infinite;
+}
+@keyframes docked-bob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-3px) rotate(-4deg); }
 }
 @keyframes tip-pop {
   from { transform: scale(0.3); opacity: 0; }
