@@ -10,9 +10,11 @@ import {
   type Result,
 } from '../activities/engines';
 import { MascotCheer, ParentCheer, SUPER_PARENT_DAYS } from '../components/Cheers';
+import { MascotTip } from '../components/MascotTip';
 import { PrimaryButton, ScreenHeader, SecondaryButton } from '../components/ui';
 import { WeekDots } from '../components/WeekDots';
 import { WHERE_LABEL, isOffScreen, type Activity } from '../data/activities';
+import { introLine, mascotFor } from '../data/mascots';
 import { member } from '../data/sample';
 import { shrinkPhoto } from '../lib/photo';
 import { parentWeek, streak, weekDots } from '../lib/progress';
@@ -65,6 +67,8 @@ export function ActivityScreen() {
       <ScreenHeader title={activity.title} back="/" />
       <div className="flex flex-1 flex-col px-4 pb-6">
         {phase === 'intro' ? <Intro activity={activity} onStart={start} /> : null}
+        {/* The day's friend says one line when the activity opens, then goes. */}
+        {phase === 'intro' ? <MascotTip key={activity.id} mascot={mascotFor(activity)} line={introLine(activity, member.firstName)} /> : null}
         {phase === 'play' ? <Engine key={round} activity={activity} onDone={finish} /> : null}
         {phase === 'done' && result ? <Done activity={activity} result={result} onAgain={start} /> : null}
       </div>

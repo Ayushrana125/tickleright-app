@@ -258,3 +258,30 @@ body {
   border-radius: 6px;
   box-shadow: 0 0 0 3px rgb(255 204 92 / 0.35);
 }
+
+/* A friend pops in from the left, says one line, and slides away (5.2s in all,
+   matching STAY_MS in MascotTip). With reduced motion it simply shows, then goes. */
+.mascot-tip-body {
+  filter: drop-shadow(0 3px 0 white) drop-shadow(0 6px 10px rgb(46 51 80 / 0.18));
+  transform-origin: bottom center;
+  animation: tip-body 5.2s ease-out both;
+}
+.mascot-tip-bubble {
+  transform-origin: bottom left;
+  animation: tip-bubble 5.2s ease-out both;
+}
+@keyframes tip-body {
+  0% { transform: translateX(-130%) rotate(-12deg); }
+  8% { transform: translateX(6%) rotate(4deg); }
+  12% { transform: translateX(0) rotate(0); }
+  20% { transform: translateY(-6px); }
+  26% { transform: translateY(0); }
+  90% { transform: translateX(0) rotate(0); }
+  100% { transform: translateX(-130%) rotate(-12deg); }
+}
+@keyframes tip-bubble {
+  0%, 10% { transform: scale(0.4); opacity: 0; }
+  15% { transform: scale(1.06); opacity: 1; }
+  18%, 86% { transform: scale(1); opacity: 1; }
+  92%, 100% { transform: scale(0.6); opacity: 0; }
+}

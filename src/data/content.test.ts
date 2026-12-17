@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { ACTIVITIES, isOffScreen } from './activities';
+import { MASCOTS, SKILL_MASCOT, mascotFor } from './mascots';
 import { STORIES } from './stories';
 
 describe('activities', () => {
@@ -58,5 +59,16 @@ describe('stories', () => {
   it('each has its own id and at least one page', () => {
     expect(new Set(STORIES.map((s) => s.id)).size).toBe(STORIES.length);
     for (const s of STORIES) expect(s.pages.length, s.id).toBeGreaterThan(0);
+  });
+});
+
+describe('mascots', () => {
+  it('gives every activity a friend', () => {
+    for (const a of ACTIVITIES) expect(SKILL_MASCOT[a.skill], `${a.id}: ${a.skill}`).toBeDefined();
+  });
+
+  it('gives every friend some activities', () => {
+    const used = new Set(ACTIVITIES.map((a) => mascotFor(a).id));
+    for (const id of Object.keys(MASCOTS)) expect(used, id).toContain(id);
   });
 });
