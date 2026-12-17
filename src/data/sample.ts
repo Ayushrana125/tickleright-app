@@ -7,10 +7,11 @@ export const STAGES: Record<
   MemberStage,
   { label: string; note: string; emoji: string }
 > = {
-  enrolled: { label: 'Enrolled', note: 'Classes every Saturday', emoji: '🎒' },
+  enrolled: { label: 'Member', note: 'Classes every Saturday', emoji: '🎒' },
   on_break: { label: 'On a break', note: 'Come back whenever you’re ready. Play and stories are still here.', emoji: '🌴' },
   graduated: { label: 'Graduate', note: 'You completed the programme. You’re part of our alumni family.', emoji: '🎓' },
-  alumni: { label: 'Alumni', note: 'You’re always part of Tickle Right. Play and stories are still here.', emoji: '💛' },
+  // Left before finishing. Shown warmly, never as "dropout".
+  alumni: { label: 'Tickle Right Friend', note: 'You’re always part of Tickle Right. Play and stories are still here, and so are we.', emoji: '💛' },
 };
 
 export const member = {

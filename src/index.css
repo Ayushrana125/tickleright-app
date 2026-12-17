@@ -148,17 +148,28 @@ body {
   filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff)
     drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 4px 6px rgb(120 20 40 / 0.35));
 }
-.crab-sway {
+/* The brain on the member card: a little hop and wiggle, then a rest. */
+.brain-dance {
   transform-origin: 50% 100%;
-  animation: crab-sway 3.2s ease-in-out infinite;
+  animation: brain-dance 2.8s ease-in-out infinite;
 }
-@keyframes crab-sway {
+@keyframes brain-dance {
   0%,
+  45%,
   100% {
-    transform: translateX(0) rotate(0deg);
+    transform: translateY(0) rotate(0deg);
   }
-  50% {
-    transform: translateX(-4px) rotate(-3deg);
+  10% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+  20% {
+    transform: translateY(-8px) rotate(-7deg);
+  }
+  30% {
+    transform: translateY(0) rotate(5deg);
+  }
+  38% {
+    transform: translateY(-3px) rotate(-3deg);
   }
 }
 

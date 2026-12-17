@@ -81,7 +81,7 @@ export function ActivityScreen() {
             mascot={friend}
             line={introLine(activity, member.firstName)}
             dock={dock}
-            onDocked={() => setFriendTalking(false)}
+            onDone={() => setFriendTalking(false)}
           />
         ) : null}
         {phase === 'play' ? <Engine key={round} activity={activity} onDone={finish} /> : null}

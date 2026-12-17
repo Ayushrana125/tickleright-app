@@ -19,12 +19,15 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
-import crab from '../assets/crab.png';
+import brain from '../assets/mascot.png';
+import { MascotTip } from '../components/MascotTip';
 import { WeekDots } from '../components/WeekDots';
 import { WHERE_LABEL } from '../data/activities';
+import { missYouLine, randomMascot } from '../data/mascots';
 import { STAGES, member, weeklyPrompt } from '../data/sample';
 import { formatLongDay } from '../lib/dates';
 import { CLASSES_ATTENDED, nextMilestone } from '../lib/milestones';
+import { markWelcomedBack, shouldWelcomeBack } from '../lib/missYou';
 import { badges, streak, weekDots } from '../lib/progress';
 import { useStore } from '../lib/store';
 import { useToday } from '../lib/today';
@@ -65,7 +68,35 @@ export function HomeScreen() {
       <Shortcuts />
       <JourneyCard />
       <CommunityCard />
+      {state.stage === 'alumni' ? <WelcomeBack /> : null}
     </div>
+  );
+}
+
+/** A family who left opens the app: a random friend says how much we missed them. */
+function WelcomeBack() {
+  const { track } = useStore();
+  const navigate = useNavigate();
+  const [greeting] = useState(() => {
+    if (!shouldWelcomeBack()) return null;
+    const friend = randomMascot();
+    return { friend, line: missYouLine(friend, member.firstName) };
+  });
+  const [open, setOpen] = useState(greeting !== null);
+  if (!open || !greeting) return null;
+  return (
+    <MascotTip
+      mascot={greeting.friend}
+      line={greeting.line}
+      button="Play with me!"
+      later="Maybe later"
+      onDone={(choice) => {
+        markWelcomedBack();
+        setOpen(false);
+        track('we_miss_you_answered', { friend: greeting.friend.id, choice });
+        if (choice === 'button') navigate('/activity');
+      }}
+    />
   );
 }
 
@@ -120,10 +151,10 @@ function MemberCard() {
         </span>
       </div>
       <img
-        src={crab}
+        src={brain}
         alt=""
         aria-hidden="true"
-        className="crab-sway crab-sticker absolute right-3 bottom-1.5 h-[58px] w-auto"
+        className="brain-dance crab-sticker absolute right-3 bottom-1.5 h-[64px] w-auto"
       />
       <p className="relative mt-3 flex gap-2 pr-20 text-xs text-white/90">
         <UsersRound size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
@@ -144,7 +175,11 @@ function StageNote() {
       </span>
       <div>
         <p className="font-display text-base font-extrabold text-slate">
-          {state.stage === 'on_break' ? 'Enjoy your break!' : 'Welcome to the alumni family'}
+          {state.stage === 'on_break'
+            ? 'Enjoy your break!'
+            : state.stage === 'alumni'
+              ? `We miss you, ${member.firstName}!`
+              : 'Welcome to the alumni family'}
         </p>
         <p className="mt-0.5 text-xs leading-relaxed text-ink">{stage.note}</p>
       </div>

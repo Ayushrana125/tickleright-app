@@ -5,6 +5,7 @@ import { Dialog, Page, PrimaryButton, ScreenHeader, SecondaryButton, SectionLabe
 import { ACTIVITIES, WHERE_LABEL } from '../data/activities';
 import { STAGES, type MemberStage } from '../data/sample';
 import { addDays, daysBetween, formatDate, formatLongDay } from '../lib/dates';
+import { resetWelcomeBack } from '../lib/missYou';
 import { activityFor, storyFor } from '../lib/progress';
 import { useStore } from '../lib/store';
 import { useToday } from '../lib/today';
@@ -84,6 +85,8 @@ export function TestingScreen() {
               aria-checked={state.stage === k}
               onClick={() => {
                 actions.setStage(k);
+                // So the "we miss you" welcome shows again on Home.
+                resetWelcomeBack();
                 track('testing_stage', { stage: k });
               }}
               className={`rounded-2xl border-2 px-3 py-2.5 text-left text-xs font-semibold ${
@@ -94,6 +97,10 @@ export function TestingScreen() {
             </button>
           ))}
         </div>
+        <p className="px-1 text-[11px] leading-relaxed text-muted">
+          Tickle Right Friend is a family who left before finishing. When they open the app, a random friend says how
+          much we missed them.
+        </p>
 
         <SectionLabel>Notifications and their journeys</SectionLabel>
         <ul className="card divide-y divide-line">

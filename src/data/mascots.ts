@@ -58,6 +58,23 @@ export function mascotFor(a: Activity): Mascot {
   return MASCOTS[SKILL_MASCOT[a.skill] ?? 'panda'];
 }
 
+/** A friend picked at random, e.g. to welcome back a family who left. */
+export function randomMascot(): Mascot {
+  const all = Object.values(MASCOTS);
+  return all[Math.floor(Math.random() * all.length)];
+}
+
+/** What a friend says when a family who left opens the app again. */
+export function missYouLine(m: Mascot, child: string): string {
+  const lines = [
+    `${child}! It’s me, ${m.name}. I missed you so much! 💛`,
+    `Hi ${child}! We kept your spot warm. Will you play with me today?`,
+    `${child}, is that you? Yay! Everyone at Tickle Right says hello! 💛`,
+    `I was hoping you’d come back, ${child}. I saved a game just for you!`,
+  ];
+  return lines[Math.floor(Math.random() * lines.length)];
+}
+
 /** The one line the friend says when the activity opens. */
 export function introLine(a: Activity, child: string): string {
   const m = mascotFor(a);
