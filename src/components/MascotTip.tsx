@@ -38,10 +38,15 @@ export function MascotTip({
       const dx = to.left + to.width / 2 - (from.left + from.width / 2);
       const dy = to.top + to.height / 2 - (from.top + from.height / 2);
       const scale = Math.min(to.width / from.width, to.height / from.height);
-      img.style.animation = 'none';
       img.style.transformOrigin = 'center';
-      img.style.transition = `transform ${DOCK_MS}ms cubic-bezier(0.5, 0, 0.3, 1.25)`;
-      img.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+      // A scripted animation, not a CSS transition: swapping the entrance
+      // animation for a transition made the friend jump instead of fly.
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      img.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${scale})` }], {
+        duration: reduce ? 0 : DOCK_MS,
+        easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+        fill: 'forwards',
+      });
     }
     window.setTimeout(onDocked, DOCK_MS);
   };

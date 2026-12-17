@@ -287,14 +287,9 @@ body {
   from { transform: translate(-110%, 20%) rotate(-14deg); }
   to { transform: none; }
 }
-/* Small and settled in the header, with a gentle bob. */
+/* Small and settled in the header. It stays still: its own animation is enough. */
 .mascot-docked {
   filter: drop-shadow(0 2px 0 white) drop-shadow(0 3px 6px rgb(46 51 80 / 0.2));
-  animation: docked-bob 2.4s ease-in-out infinite;
-}
-@keyframes docked-bob {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  50% { transform: translateY(-3px) rotate(-4deg); }
 }
 @keyframes tip-pop {
   from { transform: scale(0.3); opacity: 0; }
