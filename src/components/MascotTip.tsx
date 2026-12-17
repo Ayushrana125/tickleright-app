@@ -46,7 +46,7 @@ export function MascotTip({ mascot, line }: { mascot: Mascot; line: string }) {
             Let’s go!!
           </button>
         </div>
-        <img src={mascot.image} alt={mascot.name} className="mascot-tip-body -mt-4 h-[260px] w-auto self-start" />
+        <img src={mascot.image} alt={mascot.name} className="mascot-tip-body -mt-3 h-[208px] w-auto self-start" />
       </div>
     </div>,
     frame,
