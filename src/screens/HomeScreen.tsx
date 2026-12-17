@@ -257,22 +257,19 @@ function Shortcuts() {
     { to: '/fun-facts', icon: Sparkles, tone: 'coral', title: 'Fun Facts', sub: 'Learn something new', badge: 'New' },
     { to: '/ask-trainer', icon: MessageCircleQuestion, tone: 'teal', title: 'Ask a Trainer', sub: 'Reply within a day', badge: 'New' },
   ];
-  const tiles: Tile[] =
-    state.stage === 'enrolled'
-      ? [
-          { to: '/cover-up', icon: CalendarCheck, tone: 'teal', title: 'Cover-Up Session', sub: 'Select a Batch' },
-          { to: '/attendance', icon: ClipboardList, tone: 'sky', title: 'Attendance', sub: 'Class records' },
-          { to: '/invoices', icon: Receipt, tone: 'tangerine', title: 'Invoices', sub: 'Payment details' },
-          ...common,
-        ]
-      : [
-          { to: '/timeline', icon: Trophy, tone: 'tangerine', title: `${member.firstName}’s Journey`, sub: 'Milestones & memories' },
-          state.stage === 'on_break'
-            ? { to: '/attendance', icon: ClipboardList, tone: 'sky', title: 'Attendance', sub: 'Class records' }
-            : { to: '/community', icon: UsersRound, tone: 'sky', title: 'Alumni Circle', sub: 'Events & friends' },
-          { to: '/invoices', icon: Receipt, tone: 'tangerine', title: 'Invoices', sub: 'Payment details' },
-          ...common,
-        ];
+  // While testing, every shortcut shows whatever the member's stage, so no
+  // screen is ever out of reach. Only the group tile's name follows the stage.
+  const alumni = state.stage === 'graduated' || state.stage === 'alumni';
+  const tiles: Tile[] = [
+    { to: '/cover-up', icon: CalendarCheck, tone: 'teal', title: 'Cover-Up Session', sub: 'Select a Batch' },
+    { to: '/attendance', icon: ClipboardList, tone: 'sky', title: 'Attendance', sub: 'Class records' },
+    { to: '/invoices', icon: Receipt, tone: 'tangerine', title: 'Invoices', sub: 'Payment details' },
+    { to: '/timeline', icon: Trophy, tone: 'tangerine', title: `${member.firstName}’s Journey`, sub: 'Milestones & memories' },
+    alumni
+      ? { to: '/community', icon: UsersRound, tone: 'sky', title: 'Alumni Circle', sub: 'Events & friends' }
+      : { to: '/community', icon: UsersRound, tone: 'sky', title: 'Parent Group', sub: 'Your batch’s parents' },
+    ...common,
+  ];
   return (
     <section aria-label="Shortcuts" className="grid grid-cols-2 gap-3">
       {tiles.map((t) => (
